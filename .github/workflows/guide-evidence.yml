@@ -30,7 +30,7 @@ jobs:
         run: |
           if ! [[ "$LABEL" =~ ^[a-z0-9-]{1,40}$ ]]; then echo "::error::Label must match [a-z0-9-]{1,40}"; exit 1; fi
       - uses: actions/checkout@v7
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         if: github.event.client_payload.azure == true
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID || secrets.AZURE_CLIENT_ID }}
